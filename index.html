@@ -222,6 +222,13 @@
       justify-content: space-between;
       gap: 0.5rem;
     }
+
+    @media print {
+      .card,
+      .timeline-item {
+        break-inside: avoid;
+      }
+    }
   </style>
 </head>
 <body>
@@ -349,6 +356,26 @@
           </div>
           <div class="card-links">
             <a href="https://github.com/ShaikhHamza104/SmartPulse" target="_blank" rel="noopener">GitHub Repo</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>GenAI Engineering Track (In Progress)</h3>
+            <p>
+              Actively building toward GenAI Developer roles by learning LangChain, LangGraph, and
+              Retrieval-Augmented Generation (RAG) on top of FastAPI APIs and structured data pipelines.
+            </p>
+          </div>
+          <div class="tags">
+            <span class="tag">LangChain</span>
+            <span class="tag">LangGraph</span>
+            <span class="tag">RAG</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">Prompt Engineering</span>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/ShaikhHamza104" target="_blank" rel="noopener">GitHub Profile</a>
           </div>
         </article>
       </div>
