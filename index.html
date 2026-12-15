@@ -1,418 +1,400 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hamza Shaikh — GenAI Developer &amp; Data Engineer</title>
+  <title>Hamza Shaikh — GenAI Developer | LLM Applications | MCP &amp; Python Backend</title>
   <meta
     name="description"
-    content="Portfolio of Mohd Hamza Shaikh: GenAI Developer &amp; Python Data Engineer — FastAPI, FastMCP (MCP), LangChain, OpenRouter, Ollama, DuckDB, PostgreSQL, and learning LangGraph &amp; Advanced RAG."
+    content="Portfolio of Hamza Shaikh (Mumbai, India): GenAI Developer specializing in LLM Applications, Model Context Protocol (MCP), FastMCP, FastAPI, DuckDB, and Python Backend Engineering."
   />
-  <style>
-    :root {
-      --bg: #0b121d;
-      --bg-elev: #111b2b;
-      --bg-card: #152236;
-      --border: #23334d;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #2dd4bf;
-      --accent-dim: rgba(45, 212, 191, 0.12);
-    }
+  <meta name="author" content="Mohd Hamza Shaikh" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://shaikhhamza104.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://shaikhhamza104.github.io/" />
+  <meta property="og:title" content="Hamza Shaikh — GenAI Developer &amp; Python Backend Engineer" />
+  <meta
+    property="og:description"
+    content="Building intelligent applications and production-oriented backend systems using Python, LLMs, Model Context Protocol (FastMCP), FastAPI, and DuckDB."
+  />
+  <meta property="og:image" content="https://shaikhhamza104.github.io/assets/cricpulse-rivalry.png" />
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at top right, #14243b 0%, var(--bg) 55%);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Hamza Shaikh — GenAI Developer &amp; Python Backend Engineer" />
+  <meta
+    name="twitter:description"
+    content="GenAI Developer specializing in LLM Applications, MCP Integrations (FastMCP), and Python Backend Engineering."
+  />
+  <meta name="twitter:image" content="https://shaikhhamza104.github.io/assets/cricpulse-rivalry.png" />
 
-    a {
-      color: var(--accent);
-      text-decoration: none;
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Hamza Shaikh",
+      "alternateName": "Mohd Hamza Shaikh",
+      "url": "https://shaikhhamza104.github.io/",
+      "jobTitle": "GenAI Developer & Python Backend Engineer",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Mumbai",
+        "addressRegion": "Maharashtra",
+        "addressCountry": "IN"
+      },
+      "email": "mailto:kmohdhamza10@gmail.com",
+      "sameAs": [
+        "https://github.com/ShaikhHamza104",
+        "https://www.linkedin.com/in/hamza-shaikh-data/"
+      ],
+      "knowsAbout": [
+        "Python",
+        "FastAPI",
+        "FastMCP",
+        "Model Context Protocol",
+        "LangChain",
+        "OpenRouter",
+        "Ollama",
+        "Prompt Engineering",
+        "DuckDB",
+        "Apache Parquet",
+        "PostgreSQL",
+        "Django"
+      ]
     }
+  </script>
 
-    a:hover {
-      text-decoration: underline;
-    }
-
-    .container {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 3rem 1.25rem 4rem;
-    }
-
-    header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 2.25rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .pill {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      background: var(--accent-dim);
-      border: 1px solid rgba(45, 212, 191, 0.3);
-      padding: 0.25rem 0.7rem;
-      border-radius: 999px;
-      margin-bottom: 1rem;
-    }
-
-    h1 {
-      font-size: clamp(2rem, 4vw, 2.75rem);
-      font-weight: 750;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.5rem;
-    }
-
-    .subtitle {
-      font-size: 1.15rem;
-      color: var(--accent);
-      font-weight: 500;
-      margin-bottom: 0.9rem;
-    }
-
-    .bio {
-      color: var(--muted);
-      max-width: 72ch;
-      margin-bottom: 1.4rem;
-    }
-
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.5rem 0.95rem;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--bg-elev);
-      color: var(--text);
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-
-    .btn:hover {
-      border-color: var(--accent);
-      text-decoration: none;
-      transform: translateY(-1px);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #082026;
-      border-color: var(--accent);
-    }
-
-    section {
-      margin-bottom: 2.75rem;
-    }
-
-    h2 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: 1.1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.1rem;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.85rem;
-    }
-
-    .card h3 {
-      font-size: 1.05rem;
-      margin-bottom: 0.35rem;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    .tag {
-      font-size: 0.75rem;
-      color: #cbd5e1;
-      background: rgba(148, 163, 184, 0.1);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      padding: 0.15rem 0.5rem;
-      border-radius: 6px;
-    }
-
-    .card-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-      font-size: 0.86rem;
-      font-weight: 600;
-    }
-
-    .timeline-item {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem 1.2rem;
-      margin-bottom: 0.8rem;
-    }
-
-    .timeline-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.5rem;
-      font-weight: 650;
-      margin-bottom: 0.25rem;
-    }
-
-    .timeline-meta {
-      color: var(--muted);
-      font-size: 0.88rem;
-      margin-bottom: 0.45rem;
-    }
-
-    .timeline-item ul {
-      margin-left: 1.15rem;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding-top: 1.5rem;
-      color: var(--muted);
-      font-size: 0.85rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    @media print {
-      .card,
-      .timeline-item {
-        break-inside: avoid;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main class="container">
-    <header>
-      <span class="pill">Mumbai, India · Open to GenAI / Python Backend / Data Engineering</span>
-      <h1>Mohd Hamza Shaikh</h1>
-      <p class="subtitle">
-        GenAI Developer &amp; Python Data Engineer · FastMCP (MCP) · LangChain · OpenRouter · Ollama · FastAPI · DuckDB
-      </p>
-      <p class="bio">
-        Final-year B.Sc. IT student at VSIT, Mumbai (SGPA 8.6) building end-to-end FastAPI + DuckDB data pipelines,
-        Model Context Protocol (MCP) tool servers, and open-source LLM workflows (LangChain, OpenRouter API, Ollama)
-        — currently deepening skills in LangGraph and Advanced RAG.
-      </p>
-      <div class="links">
-        <a class="btn btn-primary" href="https://github.com/ShaikhHamza104" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/hamza-shaikh-data/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="mailto:kmohdhamza10@gmail.com">Email</a>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <nav class="site-nav" aria-label="Primary Navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">HS</span>
+        <span>Hamza Shaikh</span>
+      </a>
+
+      <ul id="primary-nav" class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#case-study">CricPulse Case Study</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#writing">Notes</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" aria-pressed="false">
+          Light
+        </button>
+        <button
+          id="menu-toggle"
+          class="icon-btn menu-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          Menu
+        </button>
       </div>
+    </div>
+  </nav>
+
+  <main id="main-content" class="container">
+    <!-- A. Hero Section -->
+    <header id="top" class="hero">
+      <div>
+        <span class="pill">Mumbai, Maharashtra, India · Open to GenAI &amp; Python Backend Roles</span>
+        <h1>Hamza Shaikh</h1>
+        <p class="hero-headline">
+          GenAI Developer | LLM Applications | MCP Integrations | Python Backend Engineering
+        </p>
+        <p class="hero-desc">
+          I build intelligent applications and production-oriented backend systems using Python,
+          Large Language Models, Model Context Protocol, and modern AI engineering tools.
+        </p>
+        <div class="hero-meta">
+          <span>B.Sc. IT, VSIT Mumbai (8.6 SGPA)</span>
+          <span>193 Automated Tests Across CricPulse</span>
+          <span><a href="https://www.linkedin.com/in/hamza-shaikh-data/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#projects">Explore Projects</a>
+          <button id="resume-btn" class="btn" type="button" title="Opens print-ready resume view (Save as PDF)">
+            Download Resume
+          </button>
+          <a class="btn" href="https://github.com/ShaikhHamza104" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn" href="#contact">Contact Me</a>
+        </div>
+      </div>
+
+      <aside class="hero-diagram" aria-label="AI Backend and MCP Architecture Overview">
+        <div class="diagram-title">Production AI &amp; Backend Flow</div>
+        <div class="arch-stack">
+          <div class="arch-node">
+            <strong>AI Clients &amp; LLMs</strong>
+            <span>Claude · Cursor · OpenRouter · Ollama</span>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">↓</div>
+          <div class="arch-node">
+            <strong>MCP Integration Layer</strong>
+            <span>FastMCP 4.2.9 · Streamable HTTP (/mcp) · Stdio Proxy</span>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">↓</div>
+          <div class="arch-node">
+            <strong>Python Backend &amp; Auth</strong>
+            <span>FastAPI · Django Control Plane · SHA-256 Keys</span>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">↓</div>
+          <div class="arch-node">
+            <strong>Analytical Data Layer</strong>
+            <span>DuckDB · Apache Parquet · PostgreSQL 18</span>
+          </div>
+        </div>
+      </aside>
     </header>
 
-    <section>
-      <h2>Featured Projects</h2>
-      <div class="grid">
-        <article class="card">
-          <div>
-            <h3>CricPulse — Analytics API, FastMCP Server &amp; Portal</h3>
-            <p>
-              End-to-end FastAPI + DuckDB/Parquet OLAP engine (1,243 matches, 295,732 deliveries, &lt;30ms)
-              with a live FastMCP 4.2.9 server (/mcp, 10 AI tools) &amp; ipl-mcp-client proxy, paired with
-              a security-audited Django 5.2 + PostgreSQL 18 portal and 193 automated tests (132 Engine + 61 Portal).
-            </p>
-          </div>
-          <div class="tags">
-            <span class="tag">FastAPI</span>
-            <span class="tag">FastMCP (MCP)</span>
-            <span class="tag">DuckDB</span>
-            <span class="tag">Django 5.2</span>
-            <span class="tag">PostgreSQL</span>
-            <span class="tag">Docker</span>
-          </div>
-          <div class="card-links">
-            <a href="https://cricpulse-portal.onrender.com" target="_blank" rel="noopener">Live Portal</a>
-            <a href="https://cricpulse-engine.onrender.com/mcp" target="_blank" rel="noopener">MCP Endpoint</a>
-            <a href="https://cricpulse-engine.onrender.com/docs" target="_blank" rel="noopener">API Docs</a>
-            <a href="https://github.com/ShaikhHamza104/CricPulse-Engine" target="_blank" rel="noopener">Engine Repo</a>
-            <a href="https://github.com/ShaikhHamza104/CricPulse-Portal" target="_blank" rel="noopener">Portal Repo</a>
-          </div>
-        </article>
+    <!-- B. About Me -->
+    <section id="about" aria-labelledby="about-heading">
+      <div class="section-head">
+        <span class="section-kicker">Profile</span>
+        <h2 id="about-heading">About Me</h2>
+      </div>
+      <div class="about-grid">
+        <div class="panel">
+          <p>
+            I am a Python Backend and GenAI Developer based in Mumbai, focused on turning analytical
+            datasets and backend APIs into reliable, AI-ready services. My work centers on clean API
+            contracts, automated testing, security hardening, and practical LLM integrations.
+          </p>
+          <p>
+            With <strong>CricPulse</strong>, I engineered a decoupled two-service platform end-to-end: a
+            <strong>FastAPI + DuckDB + Parquet</strong> analytical backend upgraded with a live
+            <strong>FastMCP</strong> server and remote Stdio client, paired with a security-audited
+            <strong>Django + PostgreSQL</strong> developer control plane built through structured
+            XML + Markdown prompt engineering.
+          </p>
+          <p>
+            I also work with open-source LLM ecosystems via <strong>OpenRouter API</strong>,
+            <strong>Ollama</strong>, and <strong>LangChain</strong>, backed by strong relational and
+            columnar data foundations in DuckDB, PostgreSQL, and MySQL.
+          </p>
+        </div>
 
-        <article class="card">
-          <div>
-            <h3>Brazilian E-Commerce Analytics (Olist)</h3>
-            <p>
-              ~100K real orders modeled in MySQL 8.0 (3NF) and exported to a 7-table Star Schema in Parquet
-              with window-function SQL views, 25 automated tests, GitHub Actions CI, and a 4-page Power BI report.
-            </p>
-          </div>
-          <div class="tags">
-            <span class="tag">MySQL 8.0</span>
-            <span class="tag">Python</span>
-            <span class="tag">PyArrow</span>
-            <span class="tag">Power BI</span>
-            <span class="tag">pytest</span>
-          </div>
-          <div class="card-links">
-            <a href="https://github.com/ShaikhHamza104/brazilian-ecommerce-analytics" target="_blank" rel="noopener">GitHub Repo</a>
-            <a href="https://drive.google.com/drive/folders/1iOYZ7cEFiwEuk6G9I05ev7sRdD0DBiFi?usp=sharing" target="_blank" rel="noopener">4-Page .pbix</a>
-          </div>
-        </article>
+        <div class="panel">
+          <ul class="split-list">
+            <li>
+              <strong>Core Production &amp; Applied Skills</strong>
+              Python, FastAPI, FastMCP (MCP), LangChain, OpenRouter, Ollama, Prompt Engineering,
+              DuckDB, Apache Parquet, PostgreSQL, Django, Docker, pytest, mypy, flake8.
+            </li>
+            <li>
+              <strong>Currently Learning &amp; Advancing</strong>
+              LangGraph (stateful agent workflows) and Advanced RAG architectures (hybrid retrieval,
+              reranking, and evaluation).
+            </li>
+            <li>
+              <strong>Engineering Principle</strong>
+              Every production claim is backed by runnable repositories, static type checks, and
+              automated test suites—never unverified claims.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-        <article class="card">
-          <div>
-            <h3>Agribusiness ML Pipeline</h3>
-            <p>
-              End-to-end 4-week crop yield ML pipeline over FAO and World Bank data with modular cleaning,
-              EDA, modeling, automated report generation, pytest, mypy, and flake8 verification.
-            </p>
-          </div>
-          <div class="tags">
-            <span class="tag">Python</span>
-            <span class="tag">Scikit-learn</span>
-            <span class="tag">pytest</span>
-            <span class="tag">mypy</span>
-            <span class="tag">uv</span>
-          </div>
-          <div class="card-links">
-            <a href="https://github.com/ShaikhHamza104/agribusiness-ml-internship" target="_blank" rel="noopener">GitHub Repo</a>
-          </div>
-        </article>
+    <!-- C. Featured Projects -->
+    <section id="projects" aria-labelledby="projects-heading">
+      <div class="section-head">
+        <span class="section-kicker">Selected Work</span>
+        <h2 id="projects-heading">Featured Projects</h2>
+        <p class="section-desc">
+          Ordered by relevance to GenAI, MCP tool engineering, and Python backend systems. Select
+          <strong>View Details</strong> on any project for problem framing and implementation specifics.
+        </p>
+      </div>
+      <div id="projects-grid" class="grid"></div>
+    </section>
 
-        <article class="card">
-          <div>
-            <h3>Zippy — Quick-Commerce Platform</h3>
-            <p>
-              Full-stack grocery platform on React 18, Node.js 24, MySQL 8.4 (Prisma), and MongoDB 8.0 (Mongoose)
-              with atomic inventory reservation, 233 tests, Playwright E2E, and Docker CI/CD.
-            </p>
-          </div>
-          <div class="tags">
-            <span class="tag">React 18</span>
-            <span class="tag">Node.js</span>
-            <span class="tag">MySQL</span>
-            <span class="tag">MongoDB</span>
-            <span class="tag">Playwright</span>
-          </div>
-          <div class="card-links">
-            <a href="https://www.zippyecom.me" target="_blank" rel="noopener">Live Site</a>
-            <a href="https://github.com/ShaikhHamza104/Zippy" target="_blank" rel="noopener">GitHub Repo</a>
-          </div>
-        </article>
+    <!-- D. CricPulse Flagship Case Study -->
+    <section id="case-study" aria-labelledby="case-study-heading">
+      <div class="section-head">
+        <span class="section-kicker">Flagship Case Study</span>
+        <h2 id="case-study-heading">CricPulse — Analytics API, FastMCP Server &amp; Control Plane</h2>
+        <p class="section-desc">
+          Decoupled Data Plane (FastAPI + DuckDB + FastMCP) and Control Plane (Django 5.2 + PostgreSQL 18)
+          processing 1,243 IPL matches and 295,732 deliveries (2008–2026).
+        </p>
+      </div>
 
-        <article class="card">
-          <div>
-            <h3>SmartPulse — Mobile Analytics</h3>
-            <p>
-              Smartprix web scraper (500+ devices), KNN-imputed preprocessing pipeline, and trained ML price
-              predictor served via Flask and Docker.
-            </p>
+      <div class="case-study">
+        <div class="pipeline-flow" role="region" aria-label="CricPulse Technical Architecture Flow">
+          <div class="flow-step">
+            <small>1. Data Sources</small>
+            <strong>Cricsheet JSON</strong>
+            <span>1,243 matches · 295,732 balls</span>
           </div>
-          <div class="tags">
-            <span class="tag">Python</span>
-            <span class="tag">Selenium</span>
-            <span class="tag">Flask</span>
-            <span class="tag">Scikit-learn</span>
-            <span class="tag">Docker</span>
+          <div class="flow-step">
+            <small>2. Storage</small>
+            <strong>Parquet Medallion</strong>
+            <span>Bronze/Silver cleaned tables</span>
           </div>
-          <div class="card-links">
-            <a href="https://github.com/ShaikhHamza104/SmartPulse" target="_blank" rel="noopener">GitHub Repo</a>
+          <div class="flow-step">
+            <small>3. Analytics</small>
+            <strong>DuckDB OLAP</strong>
+            <span>&lt;30ms columnar aggregations</span>
           </div>
-        </article>
+          <div class="flow-step">
+            <small>4. API &amp; MCP</small>
+            <strong>FastAPI + FastMCP</strong>
+            <span>REST + 10 MCP tools (/mcp)</span>
+          </div>
+          <div class="flow-step">
+            <small>5. Consumers</small>
+            <strong>AI Clients &amp; UI</strong>
+            <span>Claude · Cursor · Portal</span>
+          </div>
+        </div>
 
-        <article class="card">
-          <div>
-            <h3>GenAI Stack &amp; Open-Source LLM Engineering</h3>
+        <div class="case-grid">
+          <article class="case-box">
+            <h3>Engineering Problem</h3>
             <p>
-              Building LLM tool-calling and prompt-engineered workflows with LangChain, FastMCP (MCP),
-              OpenRouter API, local Ollama models, and XML + Markdown prompting (CampusX) — currently
-              deepening skills in LangGraph stateful agents and Advanced RAG.
+              Raw IPL telemetry suffers from nested schemas, franchise renames, and edge cases
+              (Super Overs, wides, rain-shortened innings) that corrupt naive queries—while loading
+              heavy DataFrames inside a web process exhausts 512 MB cloud containers.
             </p>
-          </div>
+          </article>
+
+          <article class="case-box">
+            <h3>Technical Architecture &amp; Decisions</h3>
+            <ul>
+              <li>Separated OLAP queries (FastAPI + DuckDB) from web auth (Django + PostgreSQL).</li>
+              <li>Enforced cricket invariants: valid decimal overs, Orange/Purple Cap rules, and completed-innings venue par (&ge;19 overs or 10 wickets).</li>
+              <li>Replaced plaintext tokens with SHA-256 hashed <code>cric_live_...</code> keys and constant-time HMAC internal verification.</li>
+            </ul>
+          </article>
+
+          <article class="case-box">
+            <h3>MCP Tool Integration</h3>
+            <ul>
+              <li>Mounted <strong>FastMCP 4.2.9</strong> at <code>/mcp</code> (Streamable HTTP, stateless) exposing 10 live tools and <code>ipl://teams/aliases</code>.</li>
+              <li>Solved strict web connector compatibility (Claude Custom Connectors) via <code>_NormalizeMCPPathMiddleware</code> eliminating <code>307</code> redirects on <code>POST /mcp</code>.</li>
+              <li>Built <code>ipl-mcp-client</code> with a local Stdio proxy usable via <code>uvx</code> or <code>npx mcp-remote</code>.</li>
+            </ul>
+          </article>
+
+          <article class="case-box">
+            <h3>Testing &amp; Validation</h3>
+            <ul>
+              <li><strong>CricPulse-Engine:</strong> 132 automated pytest tests, 0 Mypy errors across 50 files, 0 Flake8 issues, Ruff formatted.</li>
+              <li><strong>CricPulse-Portal:</strong> 61 automated pytest tests covering auth, API key lifecycle, SSRF proxy allowlisting, and schema contracts.</li>
+              <li>Verified live end-to-end across Render services, <code>npx mcp-remote</code>, and <code>ipl-mcp-client --stdio</code>.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="case-visual">
+          <figure>
+            <img
+              src="assets/cricpulse-rivalry.png"
+              alt="Live CricPulse Rivalry Analytics UI showing Chennai Super Kings vs Royal Challengers Bengaluru head-to-head statistics across 35 matches"
+              width="1024"
+              height="480"
+              loading="lazy"
+            />
+            <figcaption>
+              Live production Rivalry Showcase on CricPulse Portal fetching real-time DuckDB aggregates
+              from CricPulse Engine (CSK vs RCB: 35 matches, 21–14).
+              <a href="https://cricpulse-portal.onrender.com/analytics/?tab=rivalry&team1=CSK&team2=RCB" target="_blank" rel="noopener noreferrer">Open Live Showcase</a>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. Technical Skills -->
+    <section id="skills" aria-labelledby="skills-heading">
+      <div class="section-head">
+        <span class="section-kicker">Capabilities</span>
+        <h2 id="skills-heading">Technical Skills</h2>
+        <p class="section-desc">
+          Organized by production and project usage, explicitly separating active learning areas.
+        </p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>GenAI &amp; LLM Engineering</h3>
           <div class="tags">
             <span class="tag">LangChain</span>
-            <span class="tag">FastMCP (MCP)</span>
+            <span class="tag">FastMCP</span>
+            <span class="tag">Model Context Protocol</span>
             <span class="tag">OpenRouter</span>
             <span class="tag">Ollama</span>
             <span class="tag">Prompt Engineering</span>
-            <span class="tag">LangGraph (Learning)</span>
-            <span class="tag">Advanced RAG</span>
+            <span class="tag">Open-Source LLMs</span>
           </div>
-          <div class="card-links">
-            <a href="https://github.com/ShaikhHamza104" target="_blank" rel="noopener">GitHub Profile</a>
+        </div>
+
+        <div class="skill-group">
+          <h3>Python Backend</h3>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">Django</span>
+            <span class="tag">REST APIs</span>
           </div>
-        </article>
+        </div>
+
+        <div class="skill-group">
+          <h3>Data Engineering</h3>
+          <div class="tags">
+            <span class="tag">DuckDB</span>
+            <span class="tag">Apache Parquet</span>
+            <span class="tag">SQL</span>
+            <span class="tag">PostgreSQL</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Development &amp; Testing</h3>
+          <div class="tags">
+            <span class="tag">Docker</span>
+            <span class="tag">Pytest</span>
+            <span class="tag">Mypy</span>
+            <span class="tag">Flake8</span>
+            <span class="tag">Git / GitHub</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Currently Learning</h3>
+          <div class="tags">
+            <span class="tag tag-learning">LangGraph</span>
+            <span class="tag tag-learning">Advanced RAG</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section>
-      <h2>Core Technical Stack</h2>
-      <div class="tags">
-        <span class="tag">Python</span>
-        <span class="tag">FastAPI</span>
-        <span class="tag">FastMCP (MCP)</span>
-        <span class="tag">LangChain</span>
-        <span class="tag">OpenRouter API</span>
-        <span class="tag">Ollama</span>
-        <span class="tag">Open-Source LLMs</span>
-        <span class="tag">Prompt Engineering (XML + Markdown)</span>
-        <span class="tag">LangGraph (Learning)</span>
-        <span class="tag">Advanced RAG (Learning)</span>
-        <span class="tag">DuckDB</span>
-        <span class="tag">PostgreSQL</span>
-        <span class="tag">MySQL</span>
-        <span class="tag">Django</span>
-        <span class="tag">Docker</span>
-        <span class="tag">pytest</span>
-        <span class="tag">Power BI</span>
+    <!-- F & G. Experience & Education -->
+    <section id="experience" aria-labelledby="experience-heading">
+      <div class="section-head">
+        <span class="section-kicker">Background</span>
+        <h2 id="experience-heading">Experience &amp; Education</h2>
       </div>
-    </section>
 
-    <section>
-      <h2>Experience &amp; Education</h2>
-      <div class="timeline-item">
+      <article class="timeline-item">
         <div class="timeline-head">
           <span>Software Engineer Intern — Techstalwarts Software Development LLP</span>
           <span>Jun 2023 – Jul 2023</span>
@@ -421,31 +403,120 @@
         <ul>
           <li>Built modular Python data ingestion components to streamline backend data workflows.</li>
           <li>Assisted in developing and optimizing FastAPI / REST endpoints for data retrieval and schema consistency.</li>
-          <li>Added ETL validation checks and reusable transformation scripts prior to loading.</li>
+          <li>Implemented ETL validation checks and reusable transformation scripts prior to loading.</li>
         </ul>
-      </div>
+      </article>
 
-      <div class="timeline-item">
+      <article class="timeline-item">
         <div class="timeline-head">
           <span>B.Sc. Information Technology — Vidyalankar School of Information Technology (VSIT)</span>
           <span>Jun 2026 – Apr 2027</span>
         </div>
         <div class="timeline-meta">Mumbai, India · Grade: 8.6 SGPA</div>
-      </div>
+      </article>
 
-      <div class="timeline-item">
+      <article class="timeline-item">
         <div class="timeline-head">
-          <span>Diploma in Computer Science — AIARKP, Panvel</span>
+          <span>Diploma in Computer Science — Anjuman-I-Islam's Abdul Razzak Kalsekar Polytechnic</span>
           <span>Jul 2021 – Jul 2024</span>
         </div>
         <div class="timeline-meta">Panvel, India · Grade: First Class</div>
+      </article>
+
+      <article class="timeline-item">
+        <div class="timeline-head">
+          <span>Secondary School Certificate (SSC) — Anjuman-I-Islam</span>
+          <span>Completed</span>
+        </div>
+        <div class="timeline-meta">Maharashtra State Board</div>
+      </article>
+    </section>
+
+    <!-- H. Technical Writing & Future GenAI Showcase Readiness -->
+    <section id="writing" aria-labelledby="writing-heading">
+      <div class="section-head">
+        <span class="section-kicker">Engineering Notes &amp; Upcoming Focus</span>
+        <h2 id="writing-heading">Technical Writing &amp; Planned GenAI Builds</h2>
+        <p class="section-desc">
+          Upcoming technical articles and future project tracks I am preparing as I deepen work in
+          agentic workflows and retrieval systems (all marked transparently as upcoming).
+        </p>
+      </div>
+
+      <div class="notes-grid">
+        <article class="note-card">
+          <h3>Building MCP Servers with FastMCP</h3>
+          <span class="note-status">Coming Soon</span>
+        </article>
+        <article class="note-card">
+          <h3>Connecting AI Clients to MCP Tools</h3>
+          <span class="note-status">Coming Soon</span>
+        </article>
+        <article class="note-card">
+          <h3>Building Analytics Backends with DuckDB</h3>
+          <span class="note-status">Coming Soon</span>
+        </article>
+        <article class="note-card">
+          <h3>Integrating Open-Source LLMs with OpenRouter and Ollama</h3>
+          <span class="note-status">Coming Soon</span>
+        </article>
+        <article class="note-card">
+          <h3>Understanding Agentic AI Workflows</h3>
+          <span class="note-status">Coming Soon</span>
+        </article>
+        <article class="note-card">
+          <h3>Practical RAG Engineering</h3>
+          <span class="note-status">Coming Soon</span>
+        </article>
       </div>
     </section>
 
-    <footer>
-      <span>Mohd Hamza Shaikh · FastMCP, LangChain &amp; Open-Source LLMs · Learning LangGraph &amp; Advanced RAG</span>
-      <span><a href="mailto:kmohdhamza10@gmail.com">kmohdhamza10@gmail.com</a></span>
-    </footer>
+    <!-- I. Contact Section -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="contact-box">
+        <div>
+          <span class="section-kicker">Contact</span>
+          <h2 id="contact-heading">Have an interesting AI engineering project? Let's connect.</h2>
+          <p>
+            Mumbai, Maharashtra, India ·
+            <a href="mailto:kmohdhamza10@gmail.com">kmohdhamza10@gmail.com</a>
+          </p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:kmohdhamza10@gmail.com">Email Me</a>
+          <a class="btn" href="https://github.com/ShaikhHamza104" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/hamza-shaikh-data/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026 Mohd Hamza Shaikh · GenAI Developer &amp; Python Backend Engineer</span>
+      <span>Mumbai, India · <a href="mailto:kmohdhamza10@gmail.com">kmohdhamza10@gmail.com</a></span>
+    </div>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <dialog id="project-modal" class="project-dialog" aria-labelledby="modal-title">
+    <div class="dialog-head">
+      <div>
+        <span id="modal-badge" class="card-badge"></span>
+        <h3 id="modal-title"></h3>
+      </div>
+      <button id="modal-close" class="icon-btn" type="button" aria-label="Close project details">Close</button>
+    </div>
+    <div class="dialog-body">
+      <p id="modal-desc"></p>
+      <p><strong>Problem Solved:</strong> <span id="modal-problem"></span></p>
+      <p><strong>Key Engineering Features:</strong></p>
+      <ul id="modal-features"></ul>
+      <div id="modal-tags" class="tags" style="margin-bottom: 1rem;"></div>
+      <div id="modal-links" class="cta-row"></div>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
 </body>
 </html>
