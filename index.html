@@ -397,7 +397,7 @@
             <h3>Technical Architecture &amp; Decisions</h3>
             <ul>
               <li>Normalized 9 CSVs into a 3NF MySQL 8.0 schema, then exported a 7-table Star Schema (5 <code>dim_*</code>, 2 <code>fact_*</code>) in columnar Parquet using Python, Pandas, SQLAlchemy, and PyArrow.</li>
-              <li>Audited domain edge cases: separated <code>customer_unique_id</code> from <code>customer_id</code> (rescuing <strong>2,888 repeat buyers</strong> / 3,217 repeat purchases) and preserved <strong>2,965 non-delivered operational records</strong>.</li>
+              <li>Audited domain edge cases: separated <code>customer_unique_id</code> from <code>customer_id</code> (rescuing <strong>2,888 repeat buyers</strong> / 3,217 repeat purchases) and preserved <strong>2,957 non-delivered operational records</strong>.</li>
               <li>Built 3 MySQL views and 5 CTE/window-function scripts uncovering key drivers: on-time orders average <strong>4.29/5.0</strong> vs. <strong>1.70/5.0</strong> when delayed 8+ days; top <strong>17.65%</strong> of merchants drive <strong>79.99%</strong> of revenue; M+1 cohort retention stays below <strong>0.71%</strong>.</li>
             </ul>
           </article>
