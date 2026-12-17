@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Converting FastAPI Backends to FastMCP Servers — Hamza Shaikh</title>
+  <meta
+    name="description"
+    content="How CricPulse-Engine exposes 10 live DuckDB/Parquet analytics tools over FastMCP 4.2.9 Streamable HTTP alongside a production FastAPI REST API."
+  />
+  <meta name="author" content="Mohd Hamza Shaikh" />
+  <link rel="canonical" href="https://shaikhhamza104.github.io/articles/fastapi-to-fastmcp.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <nav class="site-nav" aria-label="Primary Navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">HS</span>
+        <span>Hamza Shaikh</span>
+      </a>
+      <ul id="primary-nav" class="nav-links">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#case-study">CricPulse Case Study</a></li>
+        <li><a href="../index.html#writing">Writing</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" aria-pressed="false">
+          Light
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content" class="container">
+    <article class="article-wrap">
+      <header class="article-header">
+        <span class="section-kicker">Engineering Note · FastMCP &amp; FastAPI</span>
+        <h1>Converting FastAPI Backends to FastMCP Servers</h1>
+        <div class="article-meta">
+          <span>By Mohd Hamza Shaikh</span>
+          <span>Published Dec 2026</span>
+          <span>~5 min read</span>
+          <span>Repo: <a href="https://github.com/ShaikhHamza104/CricPulse-Engine" target="_blank" rel="noopener noreferrer">CricPulse-Engine</a></span>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <p>
+          When I first built <strong>CricPulse-Engine</strong>, it was a traditional REST API:
+          FastAPI endpoints backed by DuckDB and Apache Parquet files covering 1,243 IPL matches and
+          295,732 ball-by-ball deliveries (2008–2026). That REST surface worked well for web
+          dashboards and scripts, but when I wanted AI clients like Claude and Cursor to answer
+          multi-step cricket questions directly, REST alone created friction. An LLM shouldn't have
+          to guess URL paths, parse OpenAPI specs on the fly, or deal with raw HTTP status codes
+          just to look up Virat Kohli's career stats or CSK vs. MI head-to-head records.
+        </p>
+        <p>
+          Instead of spinning up a separate microservice or duplicating business logic, I mounted
+          <strong>FastMCP 4.2.9</strong> directly inside the existing FastAPI application at
+          <code>/mcp</code>. Both the REST API (<code>/api/v1/*</code>) and the Model Context
+          Protocol server now run in the same process, share the same DuckDB repository layer, and
+          enforce the exact same API key authentication and sliding-window rate limits.
+        </p>
+
+        <h2>1. Reusing the Repository Layer Without Duplicating Logic</h2>
+        <p>
+          The most important architectural decision happened before writing a single MCP decorator:
+          keeping SQL and domain logic inside dedicated repository classes
+          (<code>MatchRepository</code>, <code>PlayerRepository</code>, and
+          <code>AnalyticsRepository</code>) rather than inside FastAPI route handlers.
+        </p>
+        <p>
+          In <code>src/ipl_analytics/mcp_server.py</code>, each MCP tool opens a short-lived,
+          read-only DuckDB connection via a small context manager and delegates straight to the
+          existing repositories:
+        </p>
+        <pre><code>@contextmanager
+def _open_db() -&gt; Iterator[duckdb.DuckDBPyConnection]:
+    """Open a read-only DuckDB connection and guarantee cleanup."""
+    conn = get_connection(read_only=True)
+    try:
+        yield conn
+    finally:
+        conn.close()</code></pre>
+        <p>
+          Using <code>read_only=True</code> ensures an LLM tool call can never mutate underlying
+          state, and closing the connection in <code>finally</code> keeps memory predictable inside
+          a 512 MB Render container. Because the repositories return Pydantic models, each tool
+          simply calls <code>result.model_dump(mode="json")</code> to return clean, typed JSON.
+        </p>
+
+        <h2>2. Designing Tool Contracts for LLMs, Not Just Humans</h2>
+        <p>
+          An HTTP endpoint can rely on documentation pages and human intuition. An MCP tool is
+          driven by a language model reading JSON Schema and docstrings. In
+          <code>mcp_server.py</code>, I exposed 10 focused tools across three tags
+          (<code>matches</code>, <code>players</code>, <code>analytics</code>):
+          <code>get_seasons</code>, <code>list_matches</code>, <code>get_match</code>,
+          <code>list_players</code>, <code>get_player</code>, <code>get_head_to_head</code>,
+          <code>get_toss_impact</code>, <code>get_venue_stats</code>,
+          <code>get_orange_cap</code>, and <code>get_purple_cap</code>.
+        </p>
+        <p>
+          Three small details made a measurable difference in how reliably LLMs called these tools:
+        </p>
+        <ul>
+          <li>
+            <strong>Strict Pydantic field constraints:</strong> Parameters use
+            <code>Annotated[..., Field(...)]</code> with explicit bounds and examples—such as
+            <code>season: Annotated[int | None, Field(ge=2008, le=2100, description="Filter by IPL season year")]</code>
+            and <code>player_id</code> regex validation (<code>^[a-zA-Z0-9_\-]+$</code>). This
+            prevents malformed queries before they ever touch DuckDB.
+          </li>
+          <li>
+            <strong>Recoverable <code>ToolError</code> messages:</strong> Instead of letting an
+            unhandled exception bubble up, missing entities or invalid comparisons raise
+            <code>ToolError</code> (e.g., <code>"team1 and team2 must be two different teams."</code>
+            or <code>"Match {match_id} not found."</code>). The model reads the error and adjusts
+            its next tool call automatically.
+          </li>
+          <li>
+            <strong>Exposing team aliases as an MCP Resource:</strong> IPL franchises have
+            renamed over the years (e.g., Daredevils to Capitals, Kings XI to Punjab Kings). I
+            exposed <code>TEAM_MAPPING</code> via <code>@mcp.resource("ipl://teams/aliases")</code>
+            and normalized inputs in <code>get_head_to_head</code> so abbreviations like
+            <code>CSK</code> and <code>RCB</code> resolve cleanly.
+          </li>
+        </ul>
+
+        <h2>3. Mounting FastMCP Inside FastAPI</h2>
+        <p>
+          In <code>src/ipl_analytics/main.py</code>, FastMCP is converted into an ASGI sub-app and
+          wired into FastAPI's lifespan so both apps initialize and shut down together:
+        </p>
+        <pre><code>mcp_app = mcp.http_app(
+    path="/",
+    stateless_http=True,
+    host_origin_protection=False,
+)
+
+app = FastAPI(
+    title="CricPulse-Engine IPL Analytics API",
+    version="1.0.0",
+    lifespan=mcp_app.lifespan,
+)
+
+app.include_router(api_router, prefix="/api/v1")
+app.mount("/mcp", mcp_app)</code></pre>
+        <p>
+          Running with <code>stateless_http=True</code> is critical for hosted cloud deployments:
+          horizontal restarts or container sleep/wake cycles on Render never orphan in-memory MCP
+          sessions. And because <code>/mcp</code> sits behind FastAPI's HTTP middleware stack, every
+          MCP request automatically passes through <code>api_key_validation_middleware</code>,
+          SHA-256 token hashing, tiered sliding-window rate limiting (60 / 300 / 1200 req/min), and
+          OWASP security headers.
+        </p>
+
+        <h2>4. Preserving Domain Invariants Across Both Surfaces</h2>
+        <p>
+          Sharing the repository layer also means every cricket domain rule enforced in the REST
+          API is automatically enforced inside MCP tool calls. In IPL telemetry from Cricsheet,
+          naive SQL aggregations break on edge cases: six legal deliveries make an over (not ten
+          decimal units), Super Overs must be excluded from Orange Cap and Purple Cap leaderboards,
+          and rain-shortened matches skew venue par scores unless filtered to completed first
+          innings (&ge;19 overs or 10 wickets). Because <code>AnalyticsRepository</code> encapsulates
+          those invariants in DuckDB queries over the Bronze/Silver Parquet tables, an LLM calling
+          <code>get_venue_stats</code> or <code>get_orange_cap</code> gets the exact same
+          domain-verified numbers as the live CricPulse Portal UI.
+        </p>
+        <p>
+          Similarly, <code>get_head_to_head</code> normalizes both inputs against
+          <code>TEAM_MAPPING</code> before hitting DuckDB:
+        </p>
+        <pre><code>norm1 = TEAM_MAPPING.get(raw_t1, raw_t1)
+norm2 = TEAM_MAPPING.get(raw_t2, raw_t2)
+if norm1 == norm2:
+    raise ToolError("team1 and team2 must be two different teams.")</code></pre>
+        <p>
+          That single check prevents nonsensical self-comparisons (like comparing <code>"RCB"</code>
+          against <code>"Royal Challengers Bangalore"</code>) and returns a clear, actionable
+          message to the model.
+        </p>
+
+        <h2>5. Verifying the Integration</h2>
+        <p>
+          Before deploying, I added dedicated MCP API tests in <code>tests/api/test_mcp.py</code>
+          and client tests in <code>tests/api/test_mcp_client.py</code>, verifying tool discovery,
+          Pydantic input bounds, <code>ToolError</code> handling, API key enforcement on
+          <code>/mcp</code>, and zero-redirect routing. Together with the existing REST and pipeline
+          suites, CricPulse-Engine runs <strong>132 passing <code>pytest</code> tests</strong> with
+          <strong>0 Mypy errors</strong> across 50 files, <strong>0 Flake8 issues</strong>, and Ruff
+          formatting. Converting a well-structured FastAPI service into an MCP server didn't
+          require rewriting the backend—it just meant wrapping existing repositories in clear,
+          schema-validated tool contracts.
+        </p>
+      </div>
+
+      <nav class="article-nav" aria-label="Article Navigation">
+        <a class="btn" href="../index.html#writing">&larr; Back to Portfolio</a>
+        <a class="btn btn-primary" href="claude-custom-connectors-mcp.html">Next: Claude Custom Connectors (MCP) &rarr;</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026 Mohd Hamza Shaikh · GenAI Developer &amp; AI Engineer</span>
+      <span>Mumbai, India · <a href="mailto:kmohdhamza10@gmail.com">kmohdhamza10@gmail.com</a></span>
+    </div>
+  </footer>
+
+  <script src="../app.js" defer></script>
+</body>
+</html>

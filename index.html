@@ -96,10 +96,10 @@
       <ul id="primary-nav" class="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#projects">Projects</a></li>
-        <li><a href="#case-study">CricPulse Case Study</a></li>
+        <li><a href="#case-study">Case Studies</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#experience">Experience</a></li>
-        <li><a href="#writing">Notes</a></li>
+        <li><a href="#writing">Writing</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
 
@@ -186,11 +186,16 @@
       <div class="about-grid">
         <div class="panel">
           <p>
-            I am a GenAI Developer and Python Backend Engineer based in Mumbai, specializing in
-            <strong>Agentic AI</strong>, <strong>LangChain</strong>, <strong>LangGraph</strong>,
-            and <strong>Model Context Protocol (MCP)</strong> systems. My focus is turning complex
-            datasets and APIs into reliable, LLM-ready tools with clean contracts, automated testing,
-            and security hardening.
+            I built my foundation in Python, SQL, data analytics, and data engineering first—completing
+            a Computer Science Diploma (2021–2024) and a dedicated upskilling year (Jul 2024–Jun 2025)—before
+            pivoting my focus into GenAI development in mid-2026 on a mentor's recommendation while
+            pursuing my lateral-entry B.Sc. IT at VSIT, Mumbai (2025–2027, 8.6 SGPA).
+          </p>
+          <p>
+            Today, I specialize in <strong>Agentic AI</strong>, <strong>LangChain</strong>,
+            <strong>LangGraph</strong>, and <strong>Model Context Protocol (MCP)</strong> systems,
+            turning analytical datasets and backend APIs into reliable, LLM-ready tools with clean
+            contracts, automated testing, and security hardening.
           </p>
           <p>
             With <strong>CricPulse</strong>, I engineered a decoupled two-service platform end-to-end:
@@ -199,12 +204,6 @@
             <strong>7–10 users inside Claude</strong> to query live IPL statistics in natural
             language—paired with a security-audited <strong>Django + PostgreSQL</strong> control plane
             built with structured XML + Markdown prompt engineering.
-          </p>
-          <p>
-            I build multi-step workflows with <strong>LangChain</strong> and <strong>LangGraph</strong>,
-            orchestrate open-source and cloud LLMs via <strong>OpenRouter API</strong> and local
-            <strong>Ollama</strong> (CampusX), and am currently advancing into
-            <strong>Advanced RAG</strong> architectures.
           </p>
         </div>
 
@@ -341,6 +340,83 @@
       </div>
     </section>
 
+    <!-- D2. Brazilian E-Commerce (Olist) Case Study -->
+    <section id="case-study-olist" aria-labelledby="case-study-olist-heading">
+      <div class="section-head">
+        <span class="section-kicker">Data Engineering &amp; BI Case Study</span>
+        <h2 id="case-study-olist-heading">Brazilian E-Commerce (Olist) — Sales &amp; Customer Intelligence</h2>
+        <p class="section-desc">
+          My GenAI and MCP work is built on a demonstrated data engineering foundation (SQL, ETL, Star
+          Schema modeling, and BI)—not isolated from it. This platform analyzes 98,207 revenue
+          orders (R$ 13.49M GMV, 94,990 unique customers) across MySQL 8.0, Python/PyArrow, Parquet,
+          and Power BI.
+        </p>
+      </div>
+
+      <div class="case-study">
+        <div class="pipeline-flow" role="region" aria-label="Olist E-Commerce Data Pipeline Flow">
+          <div class="flow-step">
+            <small>1. Source Data</small>
+            <strong>9 Raw CSVs</strong>
+            <span>~100K Olist orders (2016–2018)</span>
+          </div>
+          <div class="flow-step">
+            <small>2. Relational DB</small>
+            <strong>MySQL 8.0 (3NF)</strong>
+            <span>PK/FK schema · 3 views · 5 scripts</span>
+          </div>
+          <div class="flow-step">
+            <small>3. Modeling</small>
+            <strong>Star Schema Parquet</strong>
+            <span>5 dim_* + 2 fact_* via PyArrow</span>
+          </div>
+          <div class="flow-step">
+            <small>4. Analytical SQL</small>
+            <strong>CTEs &amp; Windows</strong>
+            <span>LAG · ROW_NUMBER · SUM OVER</span>
+          </div>
+          <div class="flow-step">
+            <small>5. BI Delivery</small>
+            <strong>Power BI (4 Pages)</strong>
+            <span>R$ 13.49M GMV · R$ 137.41 AOV</span>
+          </div>
+        </div>
+
+        <div class="case-grid">
+          <article class="case-box">
+            <h3>Engineering Problem</h3>
+            <p>
+              Raw Olist marketplace exports span 9 relational CSVs where naive cleaning drops valid
+              operational records or conflates per-order <code>customer_id</code> tokens with
+              <code>customer_unique_id</code>—masking repeat buyers while slowing down
+              multi-dimensional cohort, seller concentration, and delivery SLA analysis.
+            </p>
+          </article>
+
+          <article class="case-box">
+            <h3>Technical Architecture &amp; Decisions</h3>
+            <ul>
+              <li>Normalized 9 CSVs into a 3NF MySQL 8.0 schema, then exported a 7-table Star Schema (5 <code>dim_*</code>, 2 <code>fact_*</code>) in columnar Parquet using Python, Pandas, SQLAlchemy, and PyArrow.</li>
+              <li>Audited domain edge cases: separated <code>customer_unique_id</code> from <code>customer_id</code> (rescuing <strong>2,888 repeat buyers</strong> / 3,217 repeat purchases) and preserved <strong>2,965 non-delivered operational records</strong>.</li>
+              <li>Built 3 MySQL views and 5 CTE/window-function scripts uncovering key drivers: on-time orders average <strong>4.29/5.0</strong> vs. <strong>1.70/5.0</strong> when delayed 8+ days; top <strong>17.65%</strong> of merchants drive <strong>79.99%</strong> of revenue; M+1 cohort retention stays below <strong>0.71%</strong>.</li>
+            </ul>
+          </article>
+
+          <article class="case-box">
+            <h3>Testing &amp; Validation</h3>
+            <ul>
+              <li>Packaged as an installable Python module (<code>src/e_commerce_sales_analysis/</code>) with <code>uv</code>, backed by <strong>12 unit tests + 13 DB smoke tests (25 total <code>pytest</code> checks)</strong>.</li>
+              <li>Enforced <code>flake8</code> linting and automated GitHub Actions CI across pipeline and SQL checks.</li>
+              <li>Delivered a 4-page interactive Power BI report:
+                <a href="https://github.com/ShaikhHamza104/brazilian-ecommerce-analytics" target="_blank" rel="noopener noreferrer">GitHub Repo</a> ·
+                <a href="https://drive.google.com/drive/folders/1iOYZ7cEFiwEuk6G9I05ev7sRdD0DBiFi?usp=sharing" target="_blank" rel="noopener noreferrer">4-Page .pbix (Google Drive)</a>.
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- E. Technical Skills -->
     <section id="skills" aria-labelledby="skills-heading">
       <div class="section-head">
@@ -429,6 +505,39 @@
 
       <article class="timeline-item">
         <div class="timeline-head">
+          <span>B.Sc. Information Technology — Vidyalankar School of Information Technology (VSIT)</span>
+          <span>2025 – 2027</span>
+        </div>
+        <div class="timeline-meta">Mumbai, Maharashtra, India · Lateral Entry (2-Year Program) · Grade: 8.6 SGPA</div>
+        <ul>
+          <li>Entered via 2-year lateral entry after completing the Diploma in Computer Science.</li>
+          <li>Pivoted focus in mid-2026 from data analytics and engineering into GenAI development (LangChain, LangGraph, FastMCP, and Advanced RAG) on a mentor's recommendation.</li>
+        </ul>
+      </article>
+
+      <article class="timeline-item">
+        <div class="timeline-head">
+          <span>Independent Python &amp; Data Science Upskilling — Self-directed</span>
+          <span>Jul 2024 – Jun 2025</span>
+        </div>
+        <div class="timeline-meta">Mumbai, Maharashtra, India · Self-directed</div>
+        <ul>
+          <li>Completed 100 Days of Code (The Complete Python Pro Bootcamp) to build strong Python fundamentals.</li>
+          <li>Enrolled in CampusX's Data Science program; built working proficiency in NumPy, Pandas, Matplotlib, Plotly, Seaborn, Advanced MySQL, Tableau, Power BI, and ETL.</li>
+          <li>Explored data analytics and data engineering through applied projects before specializing into GenAI development in 2026 on mentor guidance.</li>
+        </ul>
+      </article>
+
+      <article class="timeline-item">
+        <div class="timeline-head">
+          <span>Diploma in Computer Science — Anjuman-I-Islam's Abdul Razzak Kalsekar Polytechnic (AIARKP)</span>
+          <span>Jul 2021 – Jul 2024</span>
+        </div>
+        <div class="timeline-meta">Panvel, Maharashtra, India · Grade: First Class</div>
+      </article>
+
+      <article class="timeline-item">
+        <div class="timeline-head">
           <span>Software Engineer Intern — Techstalwarts Software Development LLP</span>
           <span>Jun 2023 – Jul 2023</span>
         </div>
@@ -442,22 +551,6 @@
 
       <article class="timeline-item">
         <div class="timeline-head">
-          <span>B.Sc. Information Technology — Vidyalankar School of Information Technology (VSIT)</span>
-          <span>Jun 2026 – Apr 2027</span>
-        </div>
-        <div class="timeline-meta">Mumbai, India · Grade: 8.6 SGPA</div>
-      </article>
-
-      <article class="timeline-item">
-        <div class="timeline-head">
-          <span>Diploma in Computer Science — Anjuman-I-Islam's Abdul Razzak Kalsekar Polytechnic</span>
-          <span>Jul 2021 – Jul 2024</span>
-        </div>
-        <div class="timeline-meta">Panvel, India · Grade: First Class</div>
-      </article>
-
-      <article class="timeline-item">
-        <div class="timeline-head">
           <span>Secondary School Certificate (SSC) — Anjuman-I-Islam</span>
           <span>Completed</span>
         </div>
@@ -465,41 +558,37 @@
       </article>
     </section>
 
-    <!-- H. Technical Writing & Future GenAI Showcase Readiness -->
+    <!-- H. Technical Writing -->
     <section id="writing" aria-labelledby="writing-heading">
       <div class="section-head">
-        <span class="section-kicker">Engineering Notes &amp; GenAI Deep Dives</span>
-        <h2 id="writing-heading">Technical Writing &amp; GenAI Architecture Notes</h2>
+        <span class="section-kicker">Engineering Notes</span>
+        <h2 id="writing-heading">Technical Writing</h2>
         <p class="section-desc">
-          Technical articles and architecture breakdowns covering production FastMCP servers,
-          LangGraph &amp; LangChain agentic workflows, and Advanced RAG pipelines.
+          Deep dives into the architecture and production lessons behind CricPulse's FastMCP server
+          and live Claude Custom Connector integration.
         </p>
       </div>
 
       <div class="notes-grid">
         <article class="note-card">
-          <h3>Converting FastAPI Backends to FastMCP Servers</h3>
-          <span class="note-status">Coming Soon</span>
+          <div>
+            <h3>Converting FastAPI Backends to FastMCP Servers</h3>
+            <p class="card-desc">
+              How CricPulse-Engine wraps existing DuckDB/Parquet repositories in 10 schema-validated
+              FastMCP 4.2.9 tools and mounts stateless Streamable HTTP alongside REST.
+            </p>
+          </div>
+          <a class="btn btn-sm" href="articles/fastapi-to-fastmcp.html">Read Article &rarr;</a>
         </article>
         <article class="note-card">
-          <h3>Stateful Agentic Workflows with LangGraph &amp; LangChain</h3>
-          <span class="note-status">Coming Soon</span>
-        </article>
-        <article class="note-card">
-          <h3>Serving Live Users via Claude Custom Connectors (MCP)</h3>
-          <span class="note-status">Coming Soon</span>
-        </article>
-        <article class="note-card">
-          <h3>Integrating Open-Source LLMs with OpenRouter &amp; Ollama</h3>
-          <span class="note-status">Coming Soon</span>
-        </article>
-        <article class="note-card">
-          <h3>Sub-30ms OLAP Backends for AI Tools with DuckDB &amp; Parquet</h3>
-          <span class="note-status">Coming Soon</span>
-        </article>
-        <article class="note-card">
-          <h3>Advanced RAG: Hybrid Retrieval, Reranking &amp; Evaluation</h3>
-          <span class="note-status">In Progress</span>
+          <div>
+            <h3>Serving Live Users via Claude Custom Connectors (MCP)</h3>
+            <p class="card-desc">
+              Solving Starlette 307 redirects on <code>POST /mcp</code>, SHA-256 API key
+              verification with Django Portal, and Stdio proxying for 7–10 active Claude users.
+            </p>
+          </div>
+          <a class="btn btn-sm" href="articles/claude-custom-connectors-mcp.html">Read Article &rarr;</a>
         </article>
       </div>
     </section>

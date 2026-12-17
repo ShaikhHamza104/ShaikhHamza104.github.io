@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serving Live Users via Claude Custom Connectors (MCP) — Hamza Shaikh</title>
+  <meta
+    name="description"
+    content="Lessons from serving 7–10 active Claude users on CricPulse-Engine: fixing Starlette 307 redirects, SHA-256 API key verification, and Stdio proxying."
+  />
+  <meta name="author" content="Mohd Hamza Shaikh" />
+  <link rel="canonical" href="https://shaikhhamza104.github.io/articles/claude-custom-connectors-mcp.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <nav class="site-nav" aria-label="Primary Navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">HS</span>
+        <span>Hamza Shaikh</span>
+      </a>
+      <ul id="primary-nav" class="nav-links">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#case-study">CricPulse Case Study</a></li>
+        <li><a href="../index.html#writing">Writing</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" aria-pressed="false">
+          Light
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content" class="container">
+    <article class="article-wrap">
+      <header class="article-header">
+        <span class="section-kicker">Engineering Note · Production MCP</span>
+        <h1>Serving Live Users via Claude Custom Connectors (MCP)</h1>
+        <div class="article-meta">
+          <span>By Mohd Hamza Shaikh</span>
+          <span>Published Dec 2026</span>
+          <span>~5 min read</span>
+          <span>Live Endpoint: <a href="https://cricpulse-engine.onrender.com/mcp" target="_blank" rel="noopener noreferrer">/mcp</a></span>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <p>
+          Building an MCP server that passes local unit tests is one thing; getting non-technical
+          friends to connect it inside Claude and ask natural-language cricket questions is another.
+          Today, <strong>7–10 active users</strong> query <strong>CricPulse</strong> directly
+          inside Claude to explore IPL rivalries, Orange/Purple Cap races, and venue par scores.
+          Getting from a local prototype to a smooth live connector required solving three
+          real-world deployment problems: trailing-slash redirects, decoupled API key verification,
+          and a Stdio bridge for desktop clients.
+        </p>
+
+        <h2>1. The 307 Redirect Trap on <code>POST /mcp</code></h2>
+        <p>
+          When you mount an ASGI sub-application in FastAPI with <code>app.mount("/mcp", mcp_app)</code>,
+          Starlette expects requests to hit <code>/mcp/</code> with a trailing slash. If a client
+          sends <code>POST /mcp</code> without the trailing slash, Starlette's default router
+          responds with a <code>307 Temporary Redirect</code> to <code>/mcp/</code>.
+        </p>
+        <p>
+          Browsers follow redirects silently, and <code>curl -L</code> handles them too. Strict
+          HTTP MCP clients—including Claude Custom Connectors—often fail or drop the
+          <code>POST</code> body on a <code>307</code> redirect. To fix this cleanly without
+          changing the public URL users paste into Claude, I added a lightweight ASGI middleware in
+          <code>src/ipl_analytics/main.py</code> (commit <code>32c072f</code>):
+        </p>
+        <pre><code>class _NormalizeMCPPathMiddleware:
+    """Rewrite exact `/mcp` requests to `/mcp/` so strict clients avoid 307 redirects."""
+
+    def __init__(self, asgi_app: Any) -&gt; None:
+        self.app = asgi_app
+
+    async def __call__(self, scope: dict[str, Any], receive: Any, send: Any) -&gt; None:
+        if scope.get("type") == "http" and scope.get("path") == "/mcp":
+            scope = dict(scope, path="/mcp/")
+        await self.app(scope, receive, send)</code></pre>
+        <p>
+          Registered as an outer middleware, it rewrites the ASGI scope path in memory before
+          Starlette's mount routing sees it. Whether a user configures
+          <code>https://cricpulse-engine.onrender.com/mcp</code> or <code>.../mcp/</code>, the
+          server handles the Streamable HTTP handshake in a single round trip with zero redirects.
+        </p>
+
+        <h2>2. Multi-User Auth &amp; Revocation Across Two Services</h2>
+        <p>
+          Because external users connect to the same public endpoint, every MCP request must be
+          authenticated and rate-limited. Users sign up on <strong>CricPulse-Portal</strong>
+          (Django 5.2 + PostgreSQL 18) and generate a <code>cric_live_...</code> API key, which is
+          stored in PostgreSQL only as a SHA-256 hash.
+        </p>
+        <p>
+          When Claude sends an MCP tool call to <strong>CricPulse-Engine</strong> with
+          <code>Authorization: Bearer cric_live_...</code> or <code>X-API-Key</code>, the Engine
+          checks a bounded in-memory cache (<code>MAX_KEY_CACHE_SIZE = 5000</code>,
+          <code>KEY_CACHE_TTL = 60.0</code> seconds) keyed by <code>sha256(key)</code>—never
+          storing raw keys in memory. On a cache miss, it calls the Portal's internal endpoint
+          <code>/api/internal/verify-key/</code> over HTTP with a shared
+          <code>X-Internal-Secret</code> header verified in constant time. If a key is revoked on
+          the Portal, the Engine rejects it within 60 seconds, and if the Portal is unreachable, it
+          fails closed (503) unless offline fallback is explicitly enabled.
+        </p>
+
+        <h2>3. Bridging Stdio-Only Clients with <code>ipl-mcp-client</code></h2>
+        <p>
+          Not every AI client supports remote Streamable HTTP connectors natively with custom
+          headers. To support local desktop workflows (like Claude Desktop or Cursor via
+          <code>uvx</code> or <code>npx mcp-remote</code> with zero local repo cloning), I built
+          <code>src/ipl_analytics/mcp_client.py</code>, packaged as the
+          <code>ipl-mcp-client</code> CLI.
+        </p>
+        <p>
+          Using FastMCP's <code>StreamableHttpTransport</code> and <code>create_proxy</code>, it
+          exposes a local Stdio MCP server that forwards tool calls to the remote FastAPI endpoint
+          with both <code>Authorization: Bearer</code> and <code>X-API-Key</code> headers (via
+          <code>build_auth_headers</code>) and a 60-second default timeout
+          (<code>DEFAULT_TIMEOUT_SECONDS = 60.0</code>) to tolerate free-tier cold starts cleanly
+          without dropping the initial MCP handshake:
+        </p>
+        <pre><code>def create_remote_proxy(
+    mcp_url: str | None = None,
+    api_key: str | None = None,
+    timeout: float = DEFAULT_TIMEOUT_SECONDS,
+) -&gt; FastMCPProxy:
+    """Build a local Stdio-capable MCP proxy backed by the remote FastAPI MCP server."""
+    remote_client = build_remote_client(
+        mcp_url=mcp_url,
+        api_key=api_key,
+        timeout=timeout,
+    )
+    return create_proxy(remote_client, name="CricPulse-Engine-Client")</code></pre>
+        <p>
+          Users can also run <code>ipl-mcp-client --list</code> to inspect available tools and
+          resources as JSON, or invoke a single tool directly from the terminal with
+          <code>ipl-mcp-client --tool get_head_to_head --args '{"team1":"CSK","team2":"RCB"}'</code>
+          to verify connectivity before opening Claude. Under the hood,
+          <code>normalize_mcp_url</code> appends <code>/mcp/</code> regardless of whether the user
+          passes the base Render URL or the full endpoint, while <code>resolve_api_key</code>
+          reads <code>CRICPULSE_API_KEY</code> from <code>.env</code> or <code>--api-key</code>,
+          rejecting whitespace early with a direct link to the Portal signup page. Every helper in
+          <code>mcp_client.py</code>—including URL normalization, header construction, JSON payload
+          extraction, and proxy creation—is covered by unit tests in
+          <code>tests/api/test_mcp_client.py</code>.
+        </p>
+
+        <h2>4. What Live Users Taught Me</h2>
+        <p>
+          Watching 7–10 friends use the connector naturally inside Claude surfaced patterns I
+          wouldn't have caught in unit tests alone. Users rarely type canonical franchise names—they
+          ask about <em>"CSK vs RCB"</em> or <em>"Delhi"</em> across eras—so normalizing aliases
+          inside <code>get_head_to_head</code> and returning clear <code>ToolError</code> hints
+          kept conversations flowing without dead ends. For example, if a user asks about a
+          retired player's ID or misspells a stadium name, <code>get_player</code> and
+          <code>get_venue_stats</code> raise <code>ToolError</code> rather than returning an empty
+          200 payload, prompting Claude to fall back to <code>list_players</code> or
+          <code>list_matches</code> to discover the exact identifier first. Combined with 193
+          automated tests across both repositories (132 in Engine, 61 in Portal), the connector has
+          been stable, fast (&lt;30ms DuckDB queries), and genuinely useful for everyday cricket
+          conversations.
+        </p>
+      </div>
+
+      <nav class="article-nav" aria-label="Article Navigation">
+        <a class="btn" href="fastapi-to-fastmcp.html">&larr; Previous: FastAPI to FastMCP</a>
+        <a class="btn btn-primary" href="../index.html#writing">Back to Portfolio</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026 Mohd Hamza Shaikh · GenAI Developer &amp; AI Engineer</span>
+      <span>Mumbai, India · <a href="mailto:kmohdhamza10@gmail.com">kmohdhamza10@gmail.com</a></span>
+    </div>
+  </footer>
+
+  <script src="../app.js" defer></script>
+</body>
+</html>
