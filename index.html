@@ -3,10 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hamza Shaikh — GenAI Developer | LLM Applications | MCP &amp; Python Backend</title>
+  <title>Hamza Shaikh — GenAI Developer | LangChain, LangGraph, FastMCP (MCP), Agentic AI &amp; RAG</title>
   <meta
     name="description"
-    content="Portfolio of Hamza Shaikh (Mumbai, India): GenAI Developer specializing in LLM Applications, Model Context Protocol (MCP), FastMCP, FastAPI, DuckDB, and Python Backend Engineering."
+    content="Portfolio of Hamza Shaikh (Mumbai, India): GenAI Developer & AI Engineer specializing in LangChain, LangGraph, Agentic AI, Model Context Protocol (FastMCP), LLM Tool Calling, Advanced RAG, OpenRouter, Ollama, FastAPI, DuckDB, and Python Backend Engineering."
+  />
+  <meta
+    name="keywords"
+    content="Hamza Shaikh, GenAI Developer, AI Engineer, LangChain, LangGraph, FastMCP, Model Context Protocol, MCP Server, Agentic AI, RAG, Retrieval-Augmented Generation, LLM Applications, Tool Calling, Prompt Engineering, OpenRouter, Ollama, Python Backend, FastAPI, DuckDB, PostgreSQL, Django"
   />
   <meta name="author" content="Mohd Hamza Shaikh" />
   <meta name="robots" content="index, follow" />
@@ -16,19 +20,19 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://shaikhhamza104.github.io/" />
-  <meta property="og:title" content="Hamza Shaikh — GenAI Developer &amp; Python Backend Engineer" />
+  <meta property="og:title" content="Hamza Shaikh — GenAI Developer | LangChain, LangGraph, FastMCP &amp; Agentic AI" />
   <meta
     property="og:description"
-    content="Building intelligent applications and production-oriented backend systems using Python, LLMs, Model Context Protocol (FastMCP), FastAPI, and DuckDB."
+    content="Building production LLM applications, stateful LangGraph agents, Model Context Protocol (FastMCP) servers, and Python/FastAPI backends."
   />
   <meta property="og:image" content="https://shaikhhamza104.github.io/assets/cricpulse-rivalry.png" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Hamza Shaikh — GenAI Developer &amp; Python Backend Engineer" />
+  <meta name="twitter:title" content="Hamza Shaikh — GenAI Developer | LangChain, LangGraph, FastMCP &amp; Agentic AI" />
   <meta
     name="twitter:description"
-    content="GenAI Developer specializing in LLM Applications, MCP Integrations (FastMCP), and Python Backend Engineering."
+    content="GenAI Developer specializing in LangChain, LangGraph, Agentic AI, FastMCP (MCP), RAG, and Python Backend Engineering."
   />
   <meta name="twitter:image" content="https://shaikhhamza104.github.io/assets/cricpulse-rivalry.png" />
 
@@ -40,7 +44,7 @@
       "name": "Hamza Shaikh",
       "alternateName": "Mohd Hamza Shaikh",
       "url": "https://shaikhhamza104.github.io/",
-      "jobTitle": "GenAI Developer & Python Backend Engineer",
+      "jobTitle": "GenAI Developer & AI Engineer",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Mumbai",
@@ -53,18 +57,26 @@
         "https://www.linkedin.com/in/hamza-shaikh-data/"
       ],
       "knowsAbout": [
-        "Python",
-        "FastAPI",
-        "FastMCP",
-        "Model Context Protocol",
+        "Generative AI",
+        "Large Language Models (LLMs)",
+        "Agentic AI",
         "LangChain",
+        "LangGraph",
+        "FastMCP",
+        "Model Context Protocol (MCP)",
+        "Retrieval-Augmented Generation (RAG)",
+        "LLM Tool Calling",
+        "Prompt Engineering",
         "OpenRouter",
         "Ollama",
-        "Prompt Engineering",
+        "Python",
+        "FastAPI",
         "DuckDB",
         "Apache Parquet",
         "PostgreSQL",
-        "Django"
+        "Django",
+        "Docker",
+        "pytest"
       ]
     }
   </script>
@@ -113,17 +125,19 @@
     <!-- A. Hero Section -->
     <header id="top" class="hero">
       <div>
-        <span class="pill">Mumbai, Maharashtra, India · Open to GenAI &amp; Python Backend Roles</span>
+        <span class="pill">Mumbai, Maharashtra, India · Open to GenAI Developer &amp; AI Engineer Roles</span>
         <h1>Hamza Shaikh</h1>
         <p class="hero-headline">
-          GenAI Developer | LLM Applications | MCP Integrations | Python Backend Engineering
+          GenAI Developer | LangChain · LangGraph · FastMCP (MCP) · Agentic AI &amp; RAG
         </p>
         <p class="hero-desc">
-          I build intelligent applications and production-oriented backend systems using Python,
-          Large Language Models, Model Context Protocol, and modern AI engineering tools.
+          I build production-oriented LLM applications, stateful agentic workflows, Model Context
+          Protocol (MCP) tool servers, and high-speed Python/FastAPI backends—turning raw data into
+          natural-language AI experiences.
         </p>
         <div class="hero-meta">
           <span>B.Sc. IT, VSIT Mumbai (8.6 SGPA)</span>
+          <span>7–10 Active Claude MCP Users</span>
           <span>193 Automated Tests Across CricPulse</span>
           <span><a href="https://www.linkedin.com/in/hamza-shaikh-data/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
         </div>
@@ -141,12 +155,12 @@
         <div class="diagram-title">Production AI &amp; Backend Flow</div>
         <div class="arch-stack">
           <div class="arch-node">
-            <strong>AI Clients &amp; LLMs</strong>
-            <span>Claude · Cursor · OpenRouter · Ollama</span>
+            <strong>AI Clients, Agents &amp; LLMs</strong>
+            <span>Claude · Cursor · LangChain · LangGraph · OpenRouter · Ollama</span>
           </div>
           <div class="arch-arrow" aria-hidden="true">↓</div>
           <div class="arch-node">
-            <strong>MCP Integration Layer</strong>
+            <strong>MCP &amp; Tool-Calling Layer</strong>
             <span>FastMCP 4.2.9 · Streamable HTTP (/mcp) · Stdio Proxy</span>
           </div>
           <div class="arch-arrow" aria-hidden="true">↓</div>
@@ -172,40 +186,45 @@
       <div class="about-grid">
         <div class="panel">
           <p>
-            I am a Python Backend and GenAI Developer based in Mumbai, focused on turning analytical
-            datasets and backend APIs into reliable, AI-ready services. My work centers on clean API
-            contracts, automated testing, security hardening, and practical LLM integrations.
+            I am a GenAI Developer and Python Backend Engineer based in Mumbai, specializing in
+            <strong>Agentic AI</strong>, <strong>LangChain</strong>, <strong>LangGraph</strong>,
+            and <strong>Model Context Protocol (MCP)</strong> systems. My focus is turning complex
+            datasets and APIs into reliable, LLM-ready tools with clean contracts, automated testing,
+            and security hardening.
           </p>
           <p>
-            With <strong>CricPulse</strong>, I engineered a decoupled two-service platform end-to-end: a
-            <strong>FastAPI + DuckDB + Parquet</strong> analytical backend upgraded with a live
-            <strong>FastMCP</strong> server and remote Stdio client, paired with a security-audited
-            <strong>Django + PostgreSQL</strong> developer control plane built through structured
-            XML + Markdown prompt engineering.
+            With <strong>CricPulse</strong>, I engineered a decoupled two-service platform end-to-end:
+            converting a <strong>FastAPI + DuckDB + Parquet</strong> analytical backend into a live
+            <strong>FastMCP</strong> server (Streamable HTTP &amp; Stdio proxy) now actively used by
+            <strong>7–10 users inside Claude</strong> to query live IPL statistics in natural
+            language—paired with a security-audited <strong>Django + PostgreSQL</strong> control plane
+            built with structured XML + Markdown prompt engineering.
           </p>
           <p>
-            I also work with open-source LLM ecosystems via <strong>OpenRouter API</strong>,
-            <strong>Ollama</strong>, and <strong>LangChain</strong>, backed by strong relational and
-            columnar data foundations in DuckDB, PostgreSQL, and MySQL.
+            I build multi-step workflows with <strong>LangChain</strong> and <strong>LangGraph</strong>,
+            orchestrate open-source and cloud LLMs via <strong>OpenRouter API</strong> and local
+            <strong>Ollama</strong> (CampusX), and am currently advancing into
+            <strong>Advanced RAG</strong> architectures.
           </p>
         </div>
 
         <div class="panel">
           <ul class="split-list">
             <li>
-              <strong>Core Production &amp; Applied Skills</strong>
-              Python, FastAPI, FastMCP (MCP), LangChain, OpenRouter, Ollama, Prompt Engineering,
-              DuckDB, Apache Parquet, PostgreSQL, Django, Docker, pytest, mypy, flake8.
+              <strong>Core GenAI &amp; Backend Skills</strong>
+              LangChain, LangGraph, FastMCP (MCP), Agentic AI, LLM Tool Calling, Prompt Engineering,
+              OpenRouter, Ollama, Python, FastAPI, DuckDB, Apache Parquet, PostgreSQL, Django, Docker,
+              pytest, mypy, flake8.
             </li>
             <li>
-              <strong>Currently Learning &amp; Advancing</strong>
-              LangGraph (stateful agent workflows) and Advanced RAG architectures (hybrid retrieval,
-              reranking, and evaluation).
+              <strong>Currently Advancing (CampusX)</strong>
+              Advanced RAG architectures: hybrid retrieval, semantic chunking, vector databases,
+              reranking, and RAG evaluation pipelines.
             </li>
             <li>
               <strong>Engineering Principle</strong>
-              Every production claim is backed by runnable repositories, static type checks, and
-              automated test suites—never unverified claims.
+              Every production claim is backed by runnable repositories, static type checks, real
+              user usage, and automated test suites—never unverified claims.
             </li>
           </ul>
         </div>
@@ -287,9 +306,9 @@
           <article class="case-box">
             <h3>MCP Tool Integration</h3>
             <ul>
-              <li>Mounted <strong>FastMCP 4.2.9</strong> at <code>/mcp</code> (Streamable HTTP, stateless) exposing 10 live tools and <code>ipl://teams/aliases</code>.</li>
+              <li>Mounted <strong>FastMCP 4.2.9</strong> at <code>/mcp</code> (Streamable HTTP, stateless), converting FastAPI endpoints into 10 live LLM tools and <code>ipl://teams/aliases</code>.</li>
               <li>Solved strict web connector compatibility (Claude Custom Connectors) via <code>_NormalizeMCPPathMiddleware</code> eliminating <code>307</code> redirects on <code>POST /mcp</code>.</li>
-              <li>Built <code>ipl-mcp-client</code> with a local Stdio proxy usable via <code>uvx</code> or <code>npx mcp-remote</code>.</li>
+              <li>Built <code>ipl-mcp-client</code> with a local Stdio proxy usable via <code>uvx</code> or <code>npx mcp-remote</code>; actively used by <strong>7–10 users inside Claude</strong> for natural-language IPL queries.</li>
             </ul>
           </article>
 
@@ -334,54 +353,68 @@
 
       <div class="skills-grid">
         <div class="skill-group">
-          <h3>GenAI &amp; LLM Engineering</h3>
+          <h3>GenAI &amp; Agentic AI Engineering</h3>
           <div class="tags">
             <span class="tag">LangChain</span>
+            <span class="tag">LangGraph</span>
             <span class="tag">FastMCP</span>
-            <span class="tag">Model Context Protocol</span>
-            <span class="tag">OpenRouter</span>
-            <span class="tag">Ollama</span>
+            <span class="tag">Model Context Protocol (MCP)</span>
+            <span class="tag">Agentic AI</span>
+            <span class="tag">LLM Tool Calling</span>
             <span class="tag">Prompt Engineering</span>
+            <span class="tag">OpenRouter API</span>
+            <span class="tag">Ollama</span>
             <span class="tag">Open-Source LLMs</span>
+            <span class="tag">Structured Outputs</span>
           </div>
         </div>
 
         <div class="skill-group">
-          <h3>Python Backend</h3>
+          <h3>Python Backend &amp; APIs</h3>
           <div class="tags">
             <span class="tag">Python</span>
             <span class="tag">FastAPI</span>
             <span class="tag">Django</span>
             <span class="tag">REST APIs</span>
+            <span class="tag">AsyncIO</span>
+            <span class="tag">Pydantic</span>
           </div>
         </div>
 
         <div class="skill-group">
-          <h3>Data Engineering</h3>
+          <h3>Data Engineering &amp; Databases</h3>
           <div class="tags">
             <span class="tag">DuckDB</span>
             <span class="tag">Apache Parquet</span>
             <span class="tag">SQL</span>
             <span class="tag">PostgreSQL</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">ETL Pipelines</span>
           </div>
         </div>
 
         <div class="skill-group">
-          <h3>Development &amp; Testing</h3>
+          <h3>Testing, Quality &amp; DevOps</h3>
           <div class="tags">
             <span class="tag">Docker</span>
             <span class="tag">Pytest</span>
             <span class="tag">Mypy</span>
             <span class="tag">Flake8</span>
+            <span class="tag">Ruff</span>
+            <span class="tag">GitHub Actions CI</span>
             <span class="tag">Git / GitHub</span>
           </div>
         </div>
 
         <div class="skill-group">
-          <h3>Currently Learning</h3>
+          <h3>Advancing Now (CampusX)</h3>
           <div class="tags">
-            <span class="tag tag-learning">LangGraph</span>
             <span class="tag tag-learning">Advanced RAG</span>
+            <span class="tag tag-learning">Hybrid Retrieval</span>
+            <span class="tag tag-learning">Reranking</span>
+            <span class="tag tag-learning">Vector Databases</span>
+            <span class="tag tag-learning">Embeddings</span>
+            <span class="tag tag-learning">RAG Evaluation</span>
           </div>
         </div>
       </div>
@@ -435,38 +468,38 @@
     <!-- H. Technical Writing & Future GenAI Showcase Readiness -->
     <section id="writing" aria-labelledby="writing-heading">
       <div class="section-head">
-        <span class="section-kicker">Engineering Notes &amp; Upcoming Focus</span>
-        <h2 id="writing-heading">Technical Writing &amp; Planned GenAI Builds</h2>
+        <span class="section-kicker">Engineering Notes &amp; GenAI Deep Dives</span>
+        <h2 id="writing-heading">Technical Writing &amp; GenAI Architecture Notes</h2>
         <p class="section-desc">
-          Upcoming technical articles and future project tracks I am preparing as I deepen work in
-          agentic workflows and retrieval systems (all marked transparently as upcoming).
+          Technical articles and architecture breakdowns covering production FastMCP servers,
+          LangGraph &amp; LangChain agentic workflows, and Advanced RAG pipelines.
         </p>
       </div>
 
       <div class="notes-grid">
         <article class="note-card">
-          <h3>Building MCP Servers with FastMCP</h3>
+          <h3>Converting FastAPI Backends to FastMCP Servers</h3>
           <span class="note-status">Coming Soon</span>
         </article>
         <article class="note-card">
-          <h3>Connecting AI Clients to MCP Tools</h3>
+          <h3>Stateful Agentic Workflows with LangGraph &amp; LangChain</h3>
           <span class="note-status">Coming Soon</span>
         </article>
         <article class="note-card">
-          <h3>Building Analytics Backends with DuckDB</h3>
+          <h3>Serving Live Users via Claude Custom Connectors (MCP)</h3>
           <span class="note-status">Coming Soon</span>
         </article>
         <article class="note-card">
-          <h3>Integrating Open-Source LLMs with OpenRouter and Ollama</h3>
+          <h3>Integrating Open-Source LLMs with OpenRouter &amp; Ollama</h3>
           <span class="note-status">Coming Soon</span>
         </article>
         <article class="note-card">
-          <h3>Understanding Agentic AI Workflows</h3>
+          <h3>Sub-30ms OLAP Backends for AI Tools with DuckDB &amp; Parquet</h3>
           <span class="note-status">Coming Soon</span>
         </article>
         <article class="note-card">
-          <h3>Practical RAG Engineering</h3>
-          <span class="note-status">Coming Soon</span>
+          <h3>Advanced RAG: Hybrid Retrieval, Reranking &amp; Evaluation</h3>
+          <span class="note-status">In Progress</span>
         </article>
       </div>
     </section>
@@ -493,7 +526,7 @@
 
   <footer>
     <div class="container footer-inner">
-      <span>&copy; 2026 Mohd Hamza Shaikh · GenAI Developer &amp; Python Backend Engineer</span>
+      <span>&copy; 2026 Mohd Hamza Shaikh · GenAI Developer &amp; AI Engineer</span>
       <span>Mumbai, India · <a href="mailto:kmohdhamza10@gmail.com">kmohdhamza10@gmail.com</a></span>
     </div>
   </footer>

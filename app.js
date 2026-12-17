@@ -3,19 +3,19 @@
 const PROJECTS = [
   {
     id: "cricpulse-engine",
-    badge: "Flagship · Built End-to-End",
+    badge: "Flagship · Live GenAI / MCP",
     flagship: true,
     title: "CricPulse Engine",
     shortDesc:
-      "Production FastAPI + DuckDB/Parquet OLAP engine over 1,243 IPL matches and 295,732 deliveries (2008–2026) with a live FastMCP server.",
+      "Production FastAPI-to-FastMCP + DuckDB/Parquet OLAP engine over 1,243 IPL matches (295,732 deliveries), actively used by 7–10 users inside Claude for natural-language queries.",
     problem:
       "Raw Cricsheet telemetry suffers from schema noise, broken cricket math (decimal overs, cap exclusions), and high memory usage on 512 MB tiers.",
     features: [
       "Bronze/Silver DuckDB + Apache Parquet pipeline executing analytical aggregations in <30ms",
-      "FastMCP 4.2.9 Streamable HTTP server (/mcp) exposing 10 live tools + ipl-mcp-client Stdio proxy",
+      "FastMCP 4.2.9 Streamable HTTP server (/mcp) exposing 10 live LLM tools + ipl-mcp-client Stdio proxy used by 7–10 active Claude users",
       "Tiered sliding-window rate limiter, reverse-proxy XFF IP parsing, OWASP headers, 132 pytest tests, 0 Mypy/Flake8 issues"
     ],
-    tags: ["Python", "FastAPI", "FastMCP", "MCP", "DuckDB", "Apache Parquet", "Docker", "pytest"],
+    tags: ["Python", "FastAPI", "FastMCP", "MCP", "LLM Tool Calling", "Claude", "DuckDB", "Apache Parquet", "Docker", "pytest"],
     links: [
       { label: "GitHub Repo", url: "https://github.com/ShaikhHamza104/CricPulse-Engine" },
       { label: "Live API Docs", url: "https://cricpulse-engine.onrender.com/docs" },
@@ -36,7 +36,7 @@ const PROJECTS = [
       "Constant-time HMAC internal verification (/api/internal/verify-key/) and SSRF route allowlist on /analytics/proxy/",
       "Built via structured XML + Markdown prompt engineering, personally security-audited & verified with 61 pytest tests"
     ],
-    tags: ["Django 5.2", "PostgreSQL 18", "Python", "Prompt Engineering", "pytest", "Render"],
+    tags: ["Django 5.2", "PostgreSQL 18", "Python", "XML + Markdown Prompting", "MCP Control Plane", "pytest", "Render"],
     links: [
       { label: "GitHub Repo", url: "https://github.com/ShaikhHamza104/CricPulse-Portal" },
       { label: "Live Portal", url: "https://cricpulse-portal.onrender.com" }
